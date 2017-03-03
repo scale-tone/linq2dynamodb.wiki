@@ -1,0 +1,1 @@
+Please, use [documentation on CodePlex](http://linq2dynamodb.codeplex.com/documentation).
