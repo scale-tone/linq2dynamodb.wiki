@@ -1,36 +1,24 @@
-# LINQ2DynamoDB 
-A type-safe data context for AWS DynamoDB with LINQ and in-memory caching support. Allows to combine DynamoDB's durability with cache speed and read consistency
 
-## Moved to [github](https://github.com/scale-tone/linq2dynamodb).
+The first thing you need to do is to [define an entity, that will be stored in a DynamoDb table](Defining-Entities). 
 
-**Now on [Nuget](http://www.nuget.org/packages/Linq2DynamoDb.DataContext)!!!**
-{{
-PM> Install-Package Linq2DynamoDb.DataContext
-PM> Install-Package Linq2DynamoDb.AspNet.DataSource
-PM> Install-Package Linq2DynamoDb.DataContext.Caching.MemcacheD
-PM> Install-Package Linq2DynamoDb.DataContext.Caching.Redis
-}}
+Now, to access and modify the entities in DynamoDB you need to [create an instance of DataContext](Creating-DataContext-instances).
 
-AWS DynamoDB is a cool, highly-available and highly-durable NoSQL database. Yet, because of it's throughput capacity restrictions, it might get:
-* unpredictably slow,
-* unpredictably expensive.
-AWS SDK for .Net (via it's Amazon.DynamoDB.DataModel namespace) provides a cool type-safe way to store and retrieve .Net classes from/to DynamoDB. Yet:
-* it's still not very .Net-friendly and doesn't fit well with some other common data technologies on .Net platform like LINQ and data binding,
-* it's objects cannot be directly cached in e.g. ElastiCache, because they're not serializable.
-LINQ2DynamoDB tries to address all of those concerns. 
+By now you can already [make queries](Making-queries) and [modifications](Creating,-Removing-and-Updating-entities).
 
-[Linq2DynamoDb.DataContext](https://linq2dynamodb.codeplex.com/SourceControl/latest#Sources/Linq2DynamoDb.DataContext/DataContext.cs) translates LINQ queries into corresponding DynamoDB Get/Query/Scan operations (trying to choose the most effective one) and stores query results in an in-memory cache (currently [MemcacheD](https://github.com/scale-tone/linq2dynamodb/tree/master/Sources/Linq2DynamoDb.DataContext.Caching.MemcacheD) and [Redis](https___github.com_scale-tone_linq2dynamodb_tree_master_Sources_Linq2DynamoDb.DataContext.Caching.Redis) are supported). When data is modified, it's saved both to DynamoDB and to cache. This mitigates another issue of DynamoDB: inconsistent reads (Get/Query operations **can** be consistent for a double price, Scan operations cannot). If Linq2DynamoDb.DataContext succeeds to load the data from cache, that data will for sure be of the latest version.
+But the more common way to use DataContext is to [derive your own child class from it](Deriving-from-DataContext).
 
-A very common scenario for using DynamoDB is storing some kind of user profiles or other user-specific data in one big table with HashKey set to some UserID. Linq2DynamoDb.DataContext gracefully supports this case by allowing you to specify a predefined HashKey value for the entities. Then your DataContext instance represents (and correctly caches) a set of entities for a specific user (or whatever).
+Till now all your queries and updates are made directly against tables in DynamoDb. But the most exciting feature of LINQ2DynamoDB is in-memory caching, and [here is how to use it](Using-In-Memory-Cache). 
 
-And now Linq2DynamoDb.DataContext [also supports OData](Exposing-LINQ2DynamoDB.DataContext-as-an-OData-endpoint)!
+To simplify the deployment process, you may also use DataContext's [table creation methods](Creating-Tables).
 
-Currently, Linq2DynamoDb.DataContext is itself based on AWS SDK's Amazon.DynamoDBv2.DocumentModel namespace and uses Document's change-tracking mechanism. We'll try to slowly move away from it in future.
+Here you'll find a [short walkthrough](Walkthrough_-Switching-MvcMovie-sample-to-LINQ2DynamoDB), that demonstrates how to move the well-known ASP.Net MVC MvcMovie sample to LINQ2DynamoDB.DataContext.
 
-There're, of course, still many other things to do. They're now recorded as issues, so, please, vote for them (and add your own proposed tasks/features).
+You can also easily expose your [LINQ2DynamoDB.DataContext as an OData-endpoint](Exposing-LINQ2DynamoDB.DataContext-as-an-OData-endpoint).
 
-Bugs? Suggestions? Complaints? We'd love to hear them!
-Would like to contribute? You're welcome!
-Any other help? Greatly appreciated!
+And [a few words about versioning](LINQ2DynamoDB-Versions).
 
-P.S. - And thanks a lot to [mikhail_umnov](https://www.codeplex.com/site/users/view/mikhail_umnov) for his testing efforts! And to [RobertT](https://www.codeplex.com/site/users/view/RobertT) for his samples!
+Core classes diagram:
+![](Documentation_880763)
+
+Caching classes diagram:
+![](Documentation_880764)
