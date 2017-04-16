@@ -60,7 +60,7 @@ and fix the DataServiceHostFactory's version in your .SVC-file:
 (because of the problem described [here](http://blogs.msdn.com/b/odatateam/archive/2012/08/29/odata-101-bin-deploying-wcf-data-services.aspx))
 
 That's it! Now your DynamoDb entity sets are accessible via a browser: 
-![](Exposing LINQ2DynamoDB.DataContext as an OData-endpoint_NotesOdata.png)
+![Exposing LINQ2DynamoDB.DataContext as an OData-endpoint_NotesOdata](Exposing LINQ2DynamoDB.DataContext as an OData-endpoint_NotesOdata.png)
 
 You can query them by specifying a query string in the address bar, you can access and modify your data from JavaScript on your HTML page, from Silverlight, from a mobile application etc., etc.
 
