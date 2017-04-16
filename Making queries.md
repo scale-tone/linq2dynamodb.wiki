@@ -4,6 +4,7 @@ var reviewsTable = ctx.GetTable<Review>();
 ```
 
 
+
 This leads to a Get operation against a DynamoDB table:
 
 ```
