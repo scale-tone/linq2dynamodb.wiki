@@ -50,7 +50,7 @@ foreach (var t in projectionQuery)
 ```
 
 
-All query and scan comparison operators are supported, even the IN operator (via List<T>.Contains() method):
+All query and scan comparison operators are supported, even the IN operator (via List\<T>.Contains() method):
 ```
 var ratings = new List<RatingEnum> {RatingEnum.Awful, RatingEnum.Average};
 foreach (var r in reviewsTable.Where(r => ratings.Contains(r.Rating)))
