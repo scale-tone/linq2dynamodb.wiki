@@ -5,7 +5,7 @@ By default,
 
 You can override this with DynamoDBTableAttribute:
 ```
-[DynamoDBTable("Genres")](DynamoDBTable(_Genres_))
+[DynamoDBTable("Genres")]
 public class Genre : EntityBase
 {
 ...
