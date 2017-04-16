@@ -1,9 +1,10 @@
-You need to pass a pre-configured AmazonDynamoDBClient to [DataContext](https://linq2dynamodb.codeplex.com/SourceControl/latest#Sources/Linq2DynamoDb.DataContext/DataContext.cs)'s constructor:
-{{
+You need to pass a pre-configured AmazonDynamoDBClient to [DataContext](https://github.com/scale-tone/linq2dynamodb/blob/master/Sources/Linq2DynamoDb.DataContext/DataContext.cs)'s constructor:
+
+```
 var client = new AmazonDynamoDBClient(yourAccessKey, yourSecretKey);
 
 var ctx = new DataContext(client, string.Empty);
-}}
+```
 
 This allows you to feed AmazonDynamoDBClient with AWS credentials and other important parameters (region, proxy credentials etc.) before. Think of AmazonDynamoDBClient as a connection object for DataContext, just like SqlConnection for System.Data.Linq.DataContext.
 

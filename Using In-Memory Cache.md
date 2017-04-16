@@ -1,5 +1,6 @@
-To use this feature, it only takes you to provide an instance of cache implementation to DataContext.GetTable<TEntity>() method:
-{{
+To use this feature, it only takes you to provide an instance of cache implementation to DataContext.GetTable\<TEntity>() method:
+
+```
 public class ReviewsDataContext : DataContext
 {
     private static readonly AmazonDynamoDB DynamoDbClient;
@@ -42,7 +43,7 @@ public class ReviewsDataContext : DataContext
         }
     }
 }
-}}
+```
 
 Starting from version 2.0.0, LINQ2DynamoDB provides two cache implementations - for [MemcacheD](https://github.com/scale-tone/linq2dynamodb/tree/master/Sources/Linq2DynamoDb.DataContext.Caching.MemcacheD) and [Redis](https://github.com/scale-tone/linq2dynamodb/tree/master/Sources/Linq2DynamoDb.DataContext.Caching.Redis) (that means, for both AWS ElastiCache options). You can (and encouraged to!) provide your own [ITableCache](https://github.com/scale-tone/linq2dynamodb/blob/master/Sources/Linq2DynamoDb.DataContext/Caching/ITableCache.cs) implementation, which might store cached entities and indexes in any other way.
 
@@ -53,7 +54,8 @@ The second parameter in any ITableCache impementation's constructor specifies th
 A short explanation of what is actually cached [is here](Caching-implementation-details).
 
 NOTE: to see, what happens under the hood, add logging to your ITableCache instance:
-{{
+
+```
 public DataTable<Reviewer> Reviewers
 {
     get
@@ -66,4 +68,4 @@ public DataTable<Reviewer> Reviewers
         });
     }
 }
-}}
+```

@@ -14,11 +14,3 @@ To simplify the deployment process, you may also use DataContext's [table creati
 Here you'll find a [short walkthrough](Walkthrough_-Switching-MvcMovie-sample-to-LINQ2DynamoDB), that demonstrates how to move the well-known ASP.Net MVC MvcMovie sample to LINQ2DynamoDB.DataContext.
 
 You can also easily expose your [LINQ2DynamoDB.DataContext as an OData-endpoint](Exposing-LINQ2DynamoDB.DataContext-as-an-OData-endpoint).
-
-And [a few words about versioning](LINQ2DynamoDB-Versions).
-
-Core classes diagram:
-![](Documentation_880763)
-
-Caching classes diagram:
-![](Documentation_880764)

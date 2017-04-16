@@ -1,4 +1,5 @@
-{{
+
+```
 var newMovie = new Movie
 {
     Genre = "Melodrama",
@@ -18,4 +19,4 @@ var movieToRemove = moviesTable
     .Single();
 moviesTable.RemoveOnSubmit(movieToRemove);
 ctx.SubmitChanges();
-}}
+```

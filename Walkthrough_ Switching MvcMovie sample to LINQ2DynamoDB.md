@@ -2,24 +2,26 @@ Rick Anderson authored a [great walkthrough](http://www.asp.net/mvc/tutorials/mv
 
 Let's move the MvcMovie sample project from that walkthrough to DynamoDB and MemcacheD using Linq2DynamoDb.DataContext with as few code changes as possible. We'll keep the Controller and scaffolded View code untouched and only replace the MovieDBContext with another implementation.
 
-1. Get yourself a running instance of MemcacheD. In production this usually will be an AWS ElastiCache cluster. But for development purposes you would want to have a local instance of it on your development machine (you can use [MemcacheD package for Windows, created by Nick Pirocanac](https://linq2dynamodb.codeplex.com/releases/view/118175), which includes a MemcacheD Manager tool for quickly configuring and running the cache instance, or even two, or more). If you don't have a MemcacheD instance, that's not a big problem - the steps below are still valid and the sample will still be working, a bit slower though.
+1\. Get yourself a running instance of MemcacheD. In production this usually will be an AWS ElastiCache cluster. But for development purposes you would want to have a local instance of it on your development machine (you can use [MemcacheD package for Windows, created by Nick Pirocanac](https://linq2dynamodb.codeplex.com/releases/view/118175), which includes a MemcacheD Manager tool for quickly configuring and running the cache instance, or even two, or more). If you don't have a MemcacheD instance, that's not a big problem - the steps below are still valid and the sample will still be working, a bit slower though.
 
-2. Be sure to have the MvcMovie project from Rick's original walkthrough prepared and running. By now it stores the Movie entities in a SQL Server database and communicates with it via an Entity Framework data context. Open the project in Visual Studio, if it's not opened already.
+2\. Be sure to have the MvcMovie project from Rick's original walkthrough prepared and running. By now it stores the Movie entities in a SQL Server database and communicates with it via an Entity Framework data context. Open the project in Visual Studio, if it's not opened already.
 
-3. If you have enabled Code First Migrations for your project, then disable it by removing the Migrations folder. This is because Code First Migrations are, of course, not supported by Linq2DynamoDb.DataContext and because you don't need them, as DynamoDB is schemaless.
+3\. If you have enabled Code First Migrations for your project, then disable it by removing the Migrations folder. This is because Code First Migrations are, of course, not supported by Linq2DynamoDb.DataContext and because you don't need them, as DynamoDB is schemaless.
 
-4. Add reference to AWSSDK 2.0.2.0, Enyim.Caching and Linq2DynamoDb.DataContext to your project.
+4\. Add reference to AWSSDK 2.0.2.0, Enyim.Caching and Linq2DynamoDb.DataContext to your project.
 
-5. Specify EntityBase as the base class for the Movie entity in your Models folder (yes, Linq2DynamoDb.DataContext is still a bit obtrusive):
-{{
+5\. Specify EntityBase as the base class for the Movie entity in your Models folder (yes, Linq2DynamoDb.DataContext is still a bit obtrusive):
+
+```
 public class Movie : EntityBase
 {
 	// movie properties...
 }
-}}
+```
 
-6. Add the following static class to your Models folder:
-{{
+6\. Add the following static class to your Models folder:
+
+```
 public static class MoviesDataTableExtensions
 {
     public static void Add(this DataTable<Movie> table, Movie newMovie)
@@ -97,14 +99,15 @@ public static class MoviesDataTableExtensions
         );
     }
 }
-}}
+```
 
 MoviesDataTableExtensions provides a couple of extenstion methods to make Linq2DynamoDb.DataContext compatible with Entity Framework's paradigm. It also contains the CreateTablesIfTheyDoNotExist() method, that implements the Movie table initial creation.
 
 Note, how a table-wide lock is used to implement the generation of unique ID values. 
 
-7. Replace the code for MovieDBContext class with the following (don't forget to put your own AWS account credentials):
-{{
+7\. Replace the code for MovieDBContext class with the following (don't forget to put your own AWS account credentials):
+
+```
 public class MovieDBContext : DataContext
 {
     #region Tables
@@ -190,10 +193,10 @@ public class MovieDBContext : DataContext
 
     #endregion
 }
-}}
+```
 
-8. Start the project and navigate to URL similar to the following: http://localhost:38132/movies/searchindex. In a couple of minutes an MvcTestMovie table will be created in USWest2 (Oregon) region, and you will see the SearchIndex page in your browser with some movies loaded from that table.
+8\. Start the project and navigate to URL similar to the following: http://localhost:38132/movies/searchindex. In a couple of minutes an MvcTestMovie table will be created in USWest2 (Oregon) region, and you will see the SearchIndex page in your browser with some movies loaded from that table.
 
-9. Try to specify some filter by Genre and/or Title and press the Filter button. The page reloads in about a second. Press the Filter button once again. The page reloads in about 10 milliseconds (if it still takes a second to reload, it means, that your MemcacheD instance is not started or not available). Now create a new movie and notice, that the filters you tried before are still loaded in milliseconds.
+9\. Try to specify some filter by Genre and/or Title and press the Filter button. The page reloads in about a second. Press the Filter button once again. The page reloads in about 10 milliseconds (if it still takes a second to reload, it means, that your MemcacheD instance is not started or not available). Now create a new movie and notice, that the filters you tried before are still loaded in milliseconds.
 
 That's it. Now you've made the MvcMovie sample much more scalable and cheaper, yet still fast enough.
