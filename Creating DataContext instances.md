@@ -10,4 +10,4 @@ This allows you to feed AmazonDynamoDBClient with AWS credentials and other impo
 
 The second constructor parameter is a prefix, that will be added to all table names when communicating with DynamoDB. So you can have multiple (production, test, etc.) environments in the same AWS account and switch between them via a config file.
 
-NOTE: DataContext object is lightweight yet **not thread-safe **. So, feel free to (re)create it's instances anytime you want, but avoid sharing them between different threads. Yes, this principle differs much from the rules of AWS SDK DynamoDBContext's usage: that one is supposed to be created once and shared as widely as possible.
+NOTE: DataContext object is lightweight yet **not thread-safe**. So, feel free to (re)create it's instances anytime you want, but avoid sharing them between different threads. Yes, this principle differs much from the rules of AWS SDK DynamoDBContext's usage: that one is supposed to be created once and shared as widely as possible.
