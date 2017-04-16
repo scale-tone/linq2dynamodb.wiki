@@ -20,7 +20,7 @@ When an entity is updated, it is also updated in cache.
 The number of indexes stored in cache is limited to 100. This is to ensure, that cache update is never executed slower than DynamoDB update. When the limit is exceeded, the oldest indexes are explicitly removed.
 
 NOTE: if you specify a predefined hashKey value for your entities, both "global" (without hashKey value) and "local" (associated with that hashKey value) indexes are updated in cache. So you can have both the full table and the table filtered by hashKey value in the same DataContext:
-{{
+```
 public DataTable<Review> AllReviews
 {
     get
@@ -43,4 +43,4 @@ public DataTable<Review> CurrentUserReviews
         );
     }
 }
-}}
+```

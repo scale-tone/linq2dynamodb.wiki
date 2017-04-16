@@ -1,6 +1,6 @@
 Here you have three options.
 
-1\. Most common and unobtrusive way is to just **define a POCO object **:
+1\. Most common and unobtrusive way is to just **define a POCO object**:
 
 ```
 public class Movie
@@ -28,7 +28,7 @@ public class Reviewer : EntityBase
 
 In this case, no actual objects will be created and [TransparentProxies](https://msdn.microsoft.com/en-us/library/system.runtime.remoting.proxies.realproxy(v=vs.110).aspx) around AWSSDK Documents will be used instead. 
 
-3\. If you're **not planning to add new entities ** to an existing table, then it's enough to define an **interface **:
+3\. If you're **not planning to add new entities** to an existing table, then it's enough to define an **interface**:
 
 ```
 public interface Genre
@@ -39,7 +39,7 @@ public interface Genre
 }
 ```
 
-For entity properties the same set of primitive data types and collections (List<T>, ArrayList etc.) as in Amazon.DynamoDB.DataModel is supported. Plus: you can use arrays:
+For entity properties the same set of primitive data types and collections (List\<T>, ArrayList etc.) as in Amazon.DynamoDB.DataModel is supported. Plus: you can use arrays:
 
 ```
 public int[]() ArrayField { get; set; }
@@ -73,14 +73,14 @@ are also supported. Please, note though, that change tracking inside complex obj
 And for other complex types you can still declaratively specify an **IPropertyConverter** implementation:
 
 ```
-[DynamoDBProperty(typeof(StringTimeSpanDictionaryConverter))](DynamoDBProperty(typeof(StringTimeSpanDictionaryConverter)))
+[DynamoDBProperty(typeof(StringTimeSpanDictionaryConverter))]
 public IDictionary<string, TimeSpan> FilmsBasedOnBook { get; set; }
 ```
 
 To prevent some property from being saved to DynamoDB mark it with DynamoDBIgnoreAttribute:
 
 ```
-[DynamoDBIgnore](DynamoDBIgnore)
+[DynamoDBIgnore]
 public string IgnoredField { get { return "123"; } }
 ```
 
