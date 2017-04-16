@@ -11,6 +11,6 @@ Till now all your queries and updates are made directly against tables in Dynamo
 
 To simplify the deployment process, you may also use DataContext's [table creation methods](Creating-Tables).
 
-Here you'll find a [short walkthrough](Walkthrough_-Switching-MvcMovie-sample-to-LINQ2DynamoDB), that demonstrates how to move the well-known ASP.Net MVC MvcMovie sample to LINQ2DynamoDB.DataContext.
+Here you'll find a [short walkthrough](Switching MvcMovie sample to LINQ2DynamoDB Walkthrough), that demonstrates how to move the well-known ASP.Net MVC MvcMovie sample to LINQ2DynamoDB.DataContext.
 
 You can also easily expose your [LINQ2DynamoDB.DataContext as an OData-endpoint](Exposing-LINQ2DynamoDB.DataContext-as-an-OData-endpoint).

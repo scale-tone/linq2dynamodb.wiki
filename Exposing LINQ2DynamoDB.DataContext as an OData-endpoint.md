@@ -64,7 +64,7 @@ That's it! Now your DynamoDb entity sets are accessible via a browser:
 
 You can query them by specifying a query string in the address bar, you can access and modify your data from JavaScript on your HTML page, from Silverlight, from a mobile application etc., etc.
 
-[This sample project](Sample_-exposing-DynamoDb-data-as-an-OData-endpoint-and-consuming-it-on-WinPhone) demonstrates the concepts described above and also shows how to authenticate your mobile users and restrict access to your OData endpoint.
+[This sample project](Exposing DynamoDb data as an OData endpoint and consuming it on WinPhone Sample) demonstrates the concepts described above and also shows how to authenticate your mobile users and restrict access to your OData endpoint.
 
 See more about creating a WCF Data Service using the Reflection provider [here](http://msdn.microsoft.com/en-us/library/dd728281(v=vs.110).aspx).
 
